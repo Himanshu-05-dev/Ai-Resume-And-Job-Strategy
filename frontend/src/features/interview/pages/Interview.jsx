@@ -61,6 +61,11 @@ const Interview = () => {
     const [ activeNav, setActiveNav ] = useState('technical')
     const { report, getReportById, loading, getResumePdf } = useInterview()
     const { interviewId } = useParams()
+    const navigate = useNavigate()
+
+    const navigateBack =() =>{
+        navigate('/')
+    }
 
     useEffect(() => {
         if (interviewId) {
@@ -89,6 +94,7 @@ const Interview = () => {
 
                 {/* ── Left Nav ── */}
                 <nav className='interview-nav'>
+                    <button className='button primary-button' onClick={navigateBack}>Back</button>
                     <div className="nav-content">
                         <p className='interview-nav__label'>Sections</p>
                         {NAV_ITEMS.map(item => (

@@ -1,44 +1,122 @@
-main{
+// ── Core Theme Tokens (Perfect match to premium workspace ecosystem) ─────────
+$bg-card:         #ffffff; // Pure brilliant white
+$bg-input:        #ffffff; // Crisp input backdrop
+$border-color:    #e2e8f0; // Sharper, distinct, yet soft divider line
+$border-focus:    #6366f1; // Accessible primary focus outline color
+$accent-start:    #da1b60; // Vibrant premium crimson rose
+$text-primary:    #0f172a; // Deep slate obsidian (AAA Contrast)
+$text-muted:      #475569; // Slate gray (AA compliant body text)
+$font-stack:      'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+
+$shadow-premium:  0 10px 30px -10px rgba(15, 23, 42, 0.04), 
+                  0 20px 40px -15px rgba(15, 23, 42, 0.06);
+$focus-ring:      0 0 0 3px rgba(99, 102, 241, 0.2);
+
+// ── Focus Mixin for Accessible Form Controls ────────────────────────────────
+@mixin input-focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: $focus-ring;
+    border-color: $border-focus;
+}
+
+// ── Main Context Container ───────────────────────────────────────────────────
+main {
     min-height: 100vh;
     width: 100%;
-
     display: flex;
     justify-content: center;
     align-items: center;
+    background-color: #f8fafc; // Matches $bg-page background canvas
+    font-family: $font-stack;
+    padding: 2rem;
 
-
-    .form-container{
+    .form-container {
         min-width: 350px;
-
+        max-width: 420px; // Standard premium card boundary constraint
+        width: 100%;
         display: flex;
         flex-direction: column;
-        gap: 1rem;
-    }
+        gap: 1.5rem;
+        background-color: $bg-card;
+        padding: 2.5rem;
+        border-radius: 1.5rem;
+        border: 1px solid $border-color;
+        box-shadow: $shadow-premium;
 
-    form{
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-    }
-
-    .input-group{
-        display: flex;
-        flex-direction: column;
-
-        gap: 0.5rem;
-
-
-        input{
-            border: none;
-            outline: none;
-            padding-inline: 1rem;
-            padding-block: 0.75rem;
-            border-radius: 0.75rem;
+        @media (max-width: 480px) {
+            min-width: 100%;
+            padding: 1.75rem 1.5rem;
         }
     }
 
-    a{
-        color: #e1034d;
+    h1, h2 {
+        font-size: 1.5rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: $text-primary;
+        margin: 0;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: $text-muted;
+            letter-spacing: -0.01em;
+        }
+
+        input {
+            width: 100%;
+            background-color: $bg-input;
+            border: 1px solid $border-color;
+            color: $text-primary;
+            font-family: $font-stack;
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding-inline: 1rem;
+            padding-block: 0.8rem;
+            border-radius: 0.75rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+            &::placeholder {
+                color: #94a3b8; // Light subtle slate placeholder gray
+            }
+
+            &:focus {
+                @include input-focus;
+            }
+        }
+    }
+
+    a {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: $accent-start;
         text-decoration: none;
+        transition: opacity 0.2s ease;
+        width: fit-content;
+
+        &:hover {
+            opacity: 0.85;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $border-focus;
+            border-radius: 0.25rem;
+            outline-offset: 2px;
+        }
     }
 }

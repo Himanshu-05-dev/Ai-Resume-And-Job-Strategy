@@ -1,104 +1,176 @@
-// ── Shared Variables (mirrors home.scss theme) ────────────────────────────────
-$bg-page: #0d1117;
-$bg-card: #161b22;
-$bg-panel: #1c2230;
-$bg-input: #1e2535;
-$border-color: #2a3348;
-$text-primary: #e6edf3;
-$text-muted: #7d8590;
-$accent: #ff2d78;
-$font-stack: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+// ── Ultra-Premium Inclusive Light Theme Variables ────────────────────────────
+// Clean, professional, high-contrast architectural tokens
+$bg-page:         #f8fafc; // Clean slate-tinted porcelain white (AA compliant contrast)
+$bg-card:         #ffffff; // Pure brilliant white
+$bg-panel:        rgba(255, 255, 255, 0.75); // Enhanced visibility glassmorphism
+$bg-input:        #ffffff; 
+$border-color:    #e2e8f0; // Sharper, distinct, yet soft divider line
+$border-focus:    #6366f1; // Accessible primary focus outline color
 
-// severity palette
-$severity-high: #ff4d4d;
-$severity-medium: #f5a623;
-$severity-low: #3fb950;
+// Harmonized Accent Gradient (Dynamic, Inclusive Iris/Indigo & Crimson Rose)
+$accent-start:    #da1b60; // Slightly deepened for web accessibility contrast
+$accent-end:      #6366f1; // Shifted to high-visibility indigo
+$accent:          #da1b60; 
+$text-primary:    #0f172a; // Deep slate obsidian (AAA Contrast on white)
+$text-muted:      #475569; // Slate gray (AA compliant for body copy text)
+$text-disabled:   #94a3b8;
+$font-stack:      'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
 
-*::-webkit-scrollbar {
-    display: none;
+// Premium Severity Palette (WCAG Contrast Compliant Status Colors)
+$severity-high:   #e11d48; // Highly legible warning crimson
+$severity-medium: #b45309; // Amber gold (Darkened to pass AA contrast check)
+$severity-low:    #065f46; // Forest emerald (Darkened to pass AA contrast check)
+
+// High-End Layered Shadows
+$shadow-premium:  0 10px 30px -10px rgba(15, 23, 42, 0.04), 
+                  0 20px 40px -15px rgba(15, 23, 42, 0.06), 
+                  0 1px 3px rgba(0, 0, 0, 0.02);
+$shadow-sm:       0 2px 8px rgba(15, 23, 42, 0.04);
+$focus-ring:      0 0 0 3px rgba(99, 102, 241, 0.2);
+
+// ── Mixins for Inclusive Interactivity ───────────────────────────────────────
+@mixin focus-visible {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: $focus-ring;
+    border-color: $border-focus;
 }
 
-// ── Page Shell ────────────────────────────────────────────────────────────────
+// Clean scrollbar aesthetic instead of hiding completely (Critical for Accessibility)
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba($text-disabled, 0.3) transparent;
+}
+
+// ── Page Shell ───────────────────────────────────────────────────────────────
 .interview-page {
     width: 100%;
     min-height: 100vh;
     background-color: $bg-page;
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(218, 27, 96, 0.03) 0px, transparent 60%),
+        radial-gradient(at 100% 100%, rgba(99, 102, 241, 0.03) 0px, transparent 60%);
     color: $text-primary;
     font-family: $font-stack;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     display: flex;
     align-items: stretch;
-    padding: 1.5rem;
+    padding: 2.5rem;
     box-sizing: border-box;
+
+    @media (max-width: 1024px) {
+        padding: 1rem;
+    }
 }
 
-// ── 3-Column Layout ───────────────────────────────────────────────────────────
+// ── 3-Column Layout Shell ─────────────────────────────────────────────────────
 .interview-layout {
     display: flex;
     width: 100%;
-    max-width: 1280px;
+    max-width: 1440px; // Slightly expanded for elite structural breathing room
     margin: 0 auto;
     background-color: $bg-card;
     border: 1px solid $border-color;
-    border-radius: 1rem;
+    border-radius: 1.75rem;
+    box-shadow: $shadow-premium;
     justify-content: space-between;
+    overflow: hidden;
+
+    @media (max-width: 1024px) {
+        flex-direction: column;
+    }
 }
 
 .interview-divider {
     width: 1px;
-    background-color: $border-color;
+    background: linear-gradient(to bottom, transparent, $border-color 15%, $border-color 85%, transparent);
     flex-shrink: 0;
+
+    @media (max-width: 1024px) {
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(to right, transparent, $border-color 15%, $border-color 85%, transparent);
+    }
 }
 
-// ── Left Nav ─────────────────────────────────────────────────────────────────
+// ── Left Structural Navigation ───────────────────────────────────────────────
 .interview-nav {
-    width: 220px;
+    width: 260px;
     flex-shrink: 0;
-    padding: 1.75rem 1rem;
+    padding: 2.5rem 1.5rem;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 0.25rem;
+    justify-content: flex-start;
+    gap: 0.5rem;
 
-
-
+    @media (max-width: 1024px) {
+        width: 100%;
+        padding: 1.5rem;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+    }
 
     &__label {
-        font-size: 0.7rem;
-        font-weight: 600;
+        font-size: 0.75rem;
+        font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.1em;
         color: $text-muted;
-        padding: 0 0.75rem;
+        padding: 0 0.85rem;
         margin-bottom: 0.5rem;
+
+        @media (max-width: 1024px) {
+            width: 100%;
+            margin-bottom: 0;
+            padding: 0;
+        }
     }
 
     &__item {
         display: flex;
         align-items: center;
-        gap: 0.6rem;
+        gap: 0.85rem;
         width: 100%;
-        padding: 0.65rem 0.75rem;
-        background: none;
-        border: none;
-        border-radius: 0.5rem;
+        padding: 0.85rem 1rem;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 1rem;
         color: $text-muted;
         font-family: $font-stack;
-        font-size: 0.875rem;
+        font-size: 0.925rem;
+        font-weight: 600;
         cursor: pointer;
         text-align: left;
-        transition: background-color 0.15s, color 0.15s;
+        transition: background-color 0.25s, color 0.25s, transform 0.25s, border-color 0.25s;
+
+        @media (max-width: 1024px) {
+            width: auto;
+        }
 
         &:hover {
-            background-color: $bg-panel;
+            background-color: rgba($accent-start, 0.03);
             color: $text-primary;
+            transform: translateX(3px);
+
+            @media (max-width: 1024px) {
+                transform: translateY(-1px);
+            }
+        }
+
+        &:focus-visible {
+            @include focus-visible;
         }
 
         &--active {
-            background-color: rgba($accent, 0.1);
-            color: $accent;
+            background: linear-gradient(135deg, rgba($accent-start, 0.08), rgba($accent-end, 0.04));
+            border-color: rgba($accent-start, 0.1);
+            color: $accent-start;
+            font-weight: 700;
 
             .interview-nav__icon svg {
-                stroke: $accent;
+                stroke: $accent-start;
             }
         }
     }
@@ -107,222 +179,246 @@ $severity-low: #3fb950;
         display: flex;
         align-items: center;
         flex-shrink: 0;
+        font-size: 1.2rem;
     }
 }
 
-// ── Center Content ────────────────────────────────────────────────────────────
+// ── Center Workspace Dashboard ────────────────────────────────────────────────
 .interview-content {
     flex: 1;
-    padding: 1.75rem 2rem;
+    padding: 3rem;
     overflow-y: auto;
-    min-height: initial;
-    max-height: calc(100vh - 3rem);
-    padding-bottom: 5rem;
-    align-items: flex-start;
+    max-height: calc(100vh - 5rem);
+    display: flex;
+    flex-direction: column;
 
-
-
-
-
-
-
+    @media (max-width: 768px) {
+        padding: 2rem 1.5rem;
+        max-height: none;
+    }
 
     section {
-        min-height: 100%;
+        width: 100%;
     }
 }
 
 .content-header {
     display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    margin-bottom: 1.5rem;
-    padding-bottom: 1rem;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
     border-bottom: 1px solid $border-color;
 
     h2 {
-        font-size: 1.1rem;
-        font-weight: 700;
+        font-size: 1.5rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
         color: $text-primary;
         margin: 0;
     }
 
     &__count {
-        font-size: 0.8rem;
-        color: $text-muted;
-        background-color: $bg-panel;
-        padding: 0.15rem 0.6rem;
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: $accent-start;
+        background-color: rgba($accent-start, 0.08);
+        padding: 0.3rem 0.85rem;
         border-radius: 2rem;
-        border: 1px solid $border-color;
+        border: 1px solid rgba($accent-start, 0.15);
     }
 }
 
-// ── Question Cards ────────────────────────────────────────────────────────────
+// ── Premium Accordion Question Cards ──────────────────────────────────────────
 .q-list {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 1.25rem;
 }
 
 .q-card {
-    background-color: $bg-panel;
+    background-color: $bg-card;
     border: 1px solid $border-color;
-    border-radius: 0.6rem;
+    border-radius: 1.25rem;
+    box-shadow: $shadow-sm;
     overflow: hidden;
-    transition: border-color 0.2s;
+    transition: border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 
     &:hover {
-        border-color: lighten($border-color, 8%);
+        border-color: rgba($accent-start, 0.3);
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.04);
+        transform: translateY(-2px);
     }
 
     &__header {
         display: flex;
-        align-items: flex-start;
-        gap: 0.75rem;
-        padding: 0.9rem 1rem;
+        align-items: center;
+        gap: 1.25rem;
+        padding: 1.5rem;
         cursor: pointer;
         user-select: none;
+        background: transparent;
+        border: none;
+        width: 100%;
+        text-align: left;
+
+        &:focus-visible {
+            @include focus-visible;
+        }
     }
 
     &__index {
         flex-shrink: 0;
-        font-size: 0.7rem;
-        font-weight: 700;
-        color: $accent;
-        background-color: rgba($accent, 0.1);
-        border: 1px solid rgba($accent, 0.2);
-        border-radius: 0.3rem;
-        padding: 0.15rem 0.4rem;
-        margin-top: 2px;
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: $accent-start;
+        background-color: rgba($accent-start, 0.08);
+        border: 1px solid rgba($accent-start, 0.15);
+        border-radius: 0.5rem;
+        padding: 0.25rem 0.6rem;
     }
 
     &__question {
         flex: 1;
         margin: 0;
-        font-size: 0.9rem;
-        font-weight: 500;
+        font-size: 1.05rem;
+        font-weight: 700;
         color: $text-primary;
         line-height: 1.5;
+        letter-spacing: -0.01em;
     }
 
     &__chevron {
         flex-shrink: 0;
         color: $text-muted;
-        transition: transform 0.2s;
-        margin-top: 2px;
+        font-size: 1.25rem;
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
 
         &--open {
             transform: rotate(180deg);
-            color: $accent;
+            color: $accent-start;
         }
     }
 
     &__body {
-        padding: 0 1rem 1rem;
+        padding: 2rem 1.5rem;
         display: flex;
         flex-direction: column;
-        gap: 0.75rem;
+        gap: 1.5rem;
         border-top: 1px solid $border-color;
-        padding-top: 0.75rem;
+        background-color: #f8fafc;
     }
 
     &__section {
         display: flex;
         flex-direction: column;
-        gap: 0.4rem;
+        gap: 0.6rem;
 
         p {
             margin: 0;
-            font-size: 0.835rem;
-            color: lighten($text-muted, 15%);
+            font-size: 0.95rem;
+            color: $text-muted;
             line-height: 1.6;
+            font-weight: 500;
         }
     }
 
     &__tag {
-        font-size: 0.68rem;
-        font-weight: 700;
+        font-size: 0.7rem;
+        font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.06em;
-        padding: 0.15rem 0.5rem;
-        border-radius: 0.25rem;
+        letter-spacing: 0.08em;
+        padding: 0.35rem 0.75rem;
+        border-radius: 2rem;
         width: fit-content;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.01);
 
         &--intention {
-            color: #a78bfa;
-            background-color: rgba(#a78bfa, 0.1);
-            border: 1px solid rgba(#a78bfa, 0.2);
+            color: #4c1d95;
+            background-color: rgba(139, 92, 246, 0.08);
+            border: 1px solid rgba(139, 92, 246, 0.15);
         }
 
         &--answer {
-            color: #3fb950;
-            background-color: rgba(#3fb950, 0.1);
-            border: 1px solid rgba(#3fb950, 0.2);
+            color: $severity-low;
+            background-color: rgba(6, 95, 70, 0.06);
+            border: 1px solid rgba(6, 95, 70, 0.15);
         }
     }
 }
 
-// ── Road Map ──────────────────────────────────────────────────────────────────
+// ── Interactive Roadmap / Architectural Timeline ─────────────────────────────
 .roadmap-list {
     display: flex;
     flex-direction: column;
     gap: 0;
     position: relative;
 
-    // vertical timeline line
     &::before {
         content: '';
         position: absolute;
-        left: 28px;
-        top: 0;
-        bottom: 0;
+        left: 29px;
+        top: 8px;
+        bottom: 8px;
         width: 2px;
-        background: linear-gradient(to bottom, $accent, rgba($accent, 0.1));
-        border-radius: 1px;
+        background: linear-gradient(to bottom, $accent-start 0%, $accent-end 60%, rgba($accent-end, 0.02) 100%);
+        border-radius: 2px;
     }
 }
 
 .roadmap-day {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    padding: 0.75rem 0 0.75rem 3.5rem;
+    gap: 0.85rem;
+    padding: 1.5rem 0 1.5rem 4.5rem;
     position: relative;
 
-    // dot on timeline
     &::before {
         content: '';
         position: absolute;
-        left: 21px;
-        top: 1.05rem;
+        left: 23px;
+        top: 1.85rem;
         width: 14px;
         height: 14px;
         border-radius: 50%;
         background-color: $bg-card;
-        border: 2px solid $accent;
+        border: 3px solid $accent-start;
+        box-shadow: 0 0 0 4px rgba($accent-start, 0.08);
+        transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.25s;
+        z-index: 2;
+    }
+    
+    &:hover::before {
+        transform: scale(1.25);
+        background-color: $accent-start;
     }
 
     &__header {
         display: flex;
         align-items: center;
-        gap: 0.6rem;
+        gap: 1rem;
     }
 
     &__badge {
         font-size: 0.7rem;
-        font-weight: 700;
-        color: $accent;
-        background-color: rgba($accent, 0.1);
-        border: 1px solid rgba($accent, 0.25);
-        padding: 0.1rem 0.5rem;
+        font-weight: 800;
+        color: $accent-start;
+        background-color: rgba($accent-start, 0.08);
+        border: 1px solid rgba($accent-start, 0.2);
+        padding: 0.2rem 0.75rem;
         border-radius: 2rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
     }
 
     &__focus {
         margin: 0;
-        font-size: 0.95rem;
-        font-weight: 600;
+        font-size: 1.15rem;
+        font-weight: 700;
         color: $text-primary;
+        letter-spacing: -0.01em;
     }
 
     &__tasks {
@@ -331,115 +427,145 @@ $severity-low: #3fb950;
         padding: 0;
         display: flex;
         flex-direction: column;
-        gap: 0.35rem;
+        gap: 0.6rem;
 
         li {
             display: flex;
             align-items: flex-start;
-            gap: 0.5rem;
-            font-size: 0.845rem;
-            color: lighten($text-muted, 12%);
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            color: $text-muted;
             line-height: 1.5;
+            font-weight: 500;
         }
     }
 
     &__bullet {
         flex-shrink: 0;
-        width: 5px;
-        height: 5px;
+        width: 6px;
+        height: 6px;
         border-radius: 50%;
-        background-color: $text-muted;
+        background-color: $accent-end;
+        opacity: 0.6;
         margin-top: 8px;
     }
 }
 
-// ── Right Sidebar ─────────────────────────────────────────────────────────────
+// ── Right Dynamic Analysis Sidebar ───────────────────────────────────────────
 .interview-sidebar {
-    width: 240px;
+    width: 300px; // Slightly wider to balance interface scales safely
     flex-shrink: 0;
-    padding: 1.75rem 1.25rem;
+    padding: 3rem 1.75rem;
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 2.25rem;
+    background-color: $bg-panel;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    @media (max-width: 1024px) {
+        width: 100%;
+        border-radius: 0;
+    }
 }
 
 .sidebar-divider {
     height: 1px;
-    background-color: $border-color;
+    background: linear-gradient(to right, transparent, $border-color, transparent);
 }
 
-// Match Score
+// Accessible Match Score Component
 .match-score {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.6rem;
+    gap: 1.1rem;
 
     &__label {
         font-size: 0.75rem;
-        font-weight: 600;
+        font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.1em;
         color: $text-muted;
         margin: 0;
         align-self: flex-start;
     }
 
     &__ring {
-        width: 90px;
-        height: 90px;
+        width: 110px;
+        height: 110px;
         border-radius: 50%;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        border: 4px solid;
+        border: 6px solid transparent;
+        background-color: $bg-card;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+
+        &:hover {
+            transform: scale(1.05);
+        }
 
         &.score--high {
             border-color: $severity-low;
+            box-shadow: 0 0 24px rgba(6, 95, 70, 0.12), $shadow-sm;
         }
 
         &.score--mid {
             border-color: $severity-medium;
+            box-shadow: 0 0 24px rgba(180, 83, 9, 0.12), $shadow-sm;
         }
 
         &.score--low {
             border-color: $severity-high;
+            box-shadow: 0 0 24px rgba(225, 29, 72, 0.12), $shadow-sm;
         }
     }
 
     &__value {
-        font-size: 1.6rem;
+        font-size: 2rem;
         font-weight: 800;
         color: $text-primary;
         line-height: 1;
+        letter-spacing: -0.02em;
     }
 
     &__pct {
-        font-size: 0.75rem;
+        font-size: 0.8rem;
+        font-weight: 700;
         color: $text-muted;
-        margin-top: -2px;
+        margin-top: 0.1rem;
     }
 
     &__sub {
         margin: 0;
-        font-size: 0.75rem;
-        color: $severity-low;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #ffffff;
         text-align: center;
+        padding: 0.25rem 0.85rem;
+        border-radius: 2rem;
+        letter-spacing: 0.02em;
+        
+        .score--high & { background-color: $severity-low; }
+        .score--mid & { background-color: $severity-medium; }
+        .score--low & { background-color: $severity-high; }
     }
 }
 
-// Skill Gaps
+// Skill Metrics Matrix Container
 .skill-gaps {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 1rem;
 
     &__label {
         font-size: 0.75rem;
-        font-weight: 600;
+        font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.1em;
         color: $text-muted;
         margin: 0;
     }
@@ -447,33 +573,41 @@ $severity-low: #3fb950;
     &__list {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.5rem;
+        gap: 0.6rem;
     }
 }
 
+// Interactive Data Variant Tags
 .skill-tag {
-    font-size: 0.775rem;
-    font-weight: 500;
-    padding: 0.3rem 0.7rem;
-    border-radius: 0.4rem;
-    border: 1px solid;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.4rem 0.85rem;
+    border-radius: 0.6rem;
+    border: 1px solid transparent;
     cursor: default;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+    }
 
     &--high {
         color: $severity-high;
-        background-color: rgba($severity-high, 0.1);
-        border-color: rgba($severity-high, 0.25);
+        background-color: rgba(225, 29, 72, 0.06);
+        border-color: rgba(225, 29, 72, 0.18);
     }
 
     &--medium {
         color: $severity-medium;
-        background-color: rgba($severity-medium, 0.1);
-        border-color: rgba($severity-medium, 0.25);
+        background-color: rgba(180, 83, 9, 0.06);
+        border-color: rgba(180, 83, 9, 0.18);
     }
 
     &--low {
         color: $severity-low;
-        background-color: rgba($severity-low, 0.1);
-        border-color: rgba($severity-low, 0.25);
+        background-color: rgba(6, 95, 70, 0.06);
+        border-color: rgba(6, 95, 70, 0.18);
     }
 }
